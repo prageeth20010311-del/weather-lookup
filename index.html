@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aero - Modern Weather</title>
+  <meta name="description" content="A premium weather lookup application.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-mesh">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  
+  <div class="app-container">
+    <header>
+      <h1>Aero<span class="dot">.</span></h1>
+      <p>Discover the weather, anywhere.</p>
+    </header>
+
+    <main>
+      <form id="search-form" class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="city-input" placeholder="Enter a city name..." autocomplete="off" spellcheck="false" required />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <div id="loading-state" class="hidden">
+        <div class="spinner"></div>
+        <p>Fetching weather data...</p>
+      </div>
+
+      <div id="error-state" class="hidden">
+        <i class="fa-solid fa-cloud-bolt error-icon"></i>
+        <p id="error-message">Oops! We couldn't find that city.</p>
+      </div>
+
+      <div id="weather-card" class="glass-card hidden">
+        <div class="weather-main">
+          <div class="weather-icon-container">
+            <i id="weather-icon" class="fa-solid fa-sun"></i>
+          </div>
+          <div class="temp-container">
+            <span id="temperature">--</span><span class="unit">°C</span>
+          </div>
+          <p id="condition">--</p>
+          <h2 id="location-name">--</h2>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-item">
+            <i class="fa-solid fa-droplet"></i>
+            <div>
+              <p class="detail-label">Humidity</p>
+              <p class="detail-value" id="humidity">--%</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fa-solid fa-wind"></i>
+            <div>
+              <p class="detail-label">Wind Speed</p>
+              <p class="detail-value" id="wind-speed">-- km/h</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fa-solid fa-temperature-half"></i>
+            <div>
+              <p class="detail-label">Apparent Temp</p>
+              <p class="detail-value" id="apparent-temp">--°C</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
